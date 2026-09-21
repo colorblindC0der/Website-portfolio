@@ -1,52 +1,378 @@
+/* ---------------------------------------------
+   Tokens
+--------------------------------------------- */
+:root{
+  --cocoa-950:#1a120a;
+  --cocoa-900:#2b1c0e;
+  --cocoa-800:#3c2712;
+  --amber:#c98a3a;
+  --amber-bright:#e6a94f;
+  --tomato:#d94f36;
+  --cream:#f3e9d8;
+  --cream-dim:#cdbfa8;
+
+  --font-display:'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*{box-sizing:border-box;}
+
 body{
-    margin:0;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    padding-top:30px;
-    background:#583a00;
-    font-family:Arial, sans-serif;
-    text-align: center;
+  margin:0;
+  min-height:100vh;
+  background:var(--cocoa-900);
+  color:var(--cream);
+  font-family:var(--font-body);
+  text-align:center;
+  line-height:1.55;
+}
+
+h1,h2,h3{
+  font-family:var(--font-display);
+  color:var(--cream);
+  margin:0;
+}
+
+img{
+  display:block;
+  margin:0 auto;
+  max-width:100%;
+}
+
+a{color:inherit;}
+
+/* ---------------------------------------------
+   Hero
+--------------------------------------------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:88px 20px 76px;
+  background:var(--cocoa-950);
+  border-bottom:1px solid rgba(230,169,79,0.18);
+}
+
+.hero-glow{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(560px 320px at 50% -10%, rgba(217,79,54,0.35), transparent 65%),
+    radial-gradient(420px 260px at 82% 18%, rgba(201,138,58,0.22), transparent 60%);
+  pointer-events:none;
+}
+
+.hero-inner{
+  position:relative;
+  max-width:640px;
+  margin:0 auto;
+}
+
+.hero-kicker{
+  font-family:var(--font-body);
+  font-size:0.95rem;
+  letter-spacing:0.02em;
+  color:var(--amber-bright);
+  margin:0 0 14px;
+}
+
+.hero h1{
+  font-size:clamp(2.8rem, 6vw, 4.6rem);
+  font-weight:600;
+  letter-spacing:-0.01em;
+}
+
+.hero-sub{
+  font-size:1.15rem;
+  color:var(--cream-dim);
+  max-width:460px;
+  margin:18px auto 0;
+}
+
+/* ---------------------------------------------
+   Sections
+--------------------------------------------- */
+main{
+  max-width:760px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+.section{
+  padding:64px 0 8px;
+}
+
+.section h2{
+  font-size:2rem;
+  font-weight:600;
+}
+
+.section-lede{
+  color:var(--cream-dim);
+  margin:10px 0 36px;
+  font-size:1.02rem;
+}
+
+/* ---------------------------------------------
+   Skills
+--------------------------------------------- */
+.skills-row{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+}
+
+.skill-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  width:180px;
+  padding:24px 16px;
+  background:var(--cocoa-800);
+  border:1px solid rgba(230,169,79,0.22);
+  border-radius:14px;
+  cursor:pointer;
+  font-family:var(--font-body);
+  color:var(--cream);
+  transition:border-color 0.18s ease, transform 0.18s ease;
+}
+
+.skill-card:hover,
+.skill-card:focus-visible{
+  border-color:var(--amber-bright);
+  transform:translateY(-3px);
+}
+
+.skill-card:focus-visible{
+  outline:2px solid var(--amber-bright);
+  outline-offset:3px;
+}
+
+.skill-thumb-frame{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  background:var(--cream);
+}
+
+.skill-thumb{
+  width:60px;
+  height:60px;
+  object-fit:contain;
+}
+
+.skill-name{
+  font-size:1.05rem;
+  font-weight:500;
+}
+
+/* ---------------------------------------------
+   Games
+--------------------------------------------- */
+.games-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+  margin-bottom:8px;
+}
+
+.game-card{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 300px;
+  text-align:left;
+  background:var(--cocoa-800);
+  border:1px solid rgba(230,169,79,0.18);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.game-thumb-btn{
+  position:relative;
+  display:block;
+  width:100%;
+  padding:0;
+  border:none;
+  background:none;
+  cursor:pointer;
+}
+
+.game-thumb{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.game-thumb-tag{
+  position:absolute;
+  right:14px;
+  bottom:14px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(26,18,10,0.75);
+  color:var(--cream);
+  font-size:0.85rem;
+  backdrop-filter:blur(2px);
+}
+
+.game-card-body{
+  padding:28px 28px 32px;
+}
+
+.game-card-body h3{
+  font-size:1.6rem;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.game-card-body p{
+  color:var(--cream-dim);
+  margin:0 0 20px;
+  max-width:56ch;
+}
+
+/* ---------------------------------------------
+   Overlay / popup
+--------------------------------------------- */
+.overlay{
+  display:flex;
+  position:fixed;
+  inset:0;
+  background:rgba(15,10,5,0.78);
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.25s ease;
+}
+
+.overlay.active{
+  opacity:1;
+  pointer-events:all;
+}
+
+.popup{
+  background:var(--cream);
+  color:var(--cocoa-950);
+  border-radius:16px;
+  max-width:520px;
+  width:90%;
+  padding:36px;
+  position:relative;
+  text-align:left;
+  transform:translateY(16px);
+  transition:transform 0.25s ease;
+  box-shadow:0 24px 60px rgba(0,0,0,0.4);
+}
+
+.overlay.active .popup{
+  transform:translateY(0);
+}
+
+.popup h3{
+  color:var(--cocoa-950);
+  font-size:1.5rem;
+  margin-bottom:14px;
+}
+
+.popup p{
+  line-height:1.65;
+  margin:0 0 14px;
+}
+
+.popup p:last-of-type{
+  margin-bottom:0;
+}
+
+.popup .close{
+  position:absolute;
+  top:14px;
+  right:16px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:transparent;
+  border:none;
+  font-size:1.15rem;
+  line-height:1;
+  cursor:pointer;
+  color:var(--cocoa-800);
+  transition:background 0.15s ease;
+}
+
+.popup .close:hover{
+  background:rgba(0,0,0,0.06);
+}
+
+.popup .play-btn{
+  display:inline-block;
+  margin-top:8px;
+  padding:11px 24px;
+  background:var(--tomato);
+  color:var(--cream);
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:500;
+  transition:background 0.15s ease;
+}
+
+.popup .play-btn:hover{
+  background:#c1432b;
+}
+
+/* ---------------------------------------------
+   Games section play button (outside popup)
+--------------------------------------------- */
+.game-card-body .play-btn{
+  display:inline-block;
+  padding:11px 24px;
+  background:var(--tomato);
+  color:var(--cream);
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:500;
+  transition:background 0.15s ease;
+}
+
+.game-card-body .play-btn:hover{
+  background:#c1432b;
+}
+
+/* ---------------------------------------------
+   Footer
+--------------------------------------------- */
+.site-footer{
+  margin-top:40px;
+  padding:32px 20px 48px;
+  color:var(--cream-dim);
+  font-size:0.9rem;
+  border-top:1px solid rgba(230,169,79,0.14);
+}
+
+/* ---------------------------------------------
+   Reduced motion
+--------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  .skill-card,
+  .overlay,
+  .popup,
+  .popup .close,
+  .popup .play-btn,
+  .game-card-body .play-btn{
+    transition:none;
   }
-  header {
-    width:100%;
-    text-align:center;
-  }
-  h1{
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    text-align: center;
-    margin:0;
-  }
-  img {
-  display: block;
-  margin: 0 auto;
-  }
-  a.game-link{
-    display:block;
-    max-width:480px;
-    width:90%;
-    margin:0 auto;
-    text-decoration:none;
-    text-align:center;
-  }
-  a.game-link img{
-    width:100%;
-    max-width:700px;
-    display:block;
-    border-radius:8px;
-    transition:transform 0.15s ease;
-  }
-  a.game-link:hover img{
-    transform:scale(1.02);
-  }
-  a.game-link:hover img{
-    transform:scale(1.02);
-  }
-  a.game-link span{
-    display:inline-block;
-    margin-top:16px;
-    color:#e9e4d8;
-    font-size:1.1rem;
-  }
+}
+
+/* ---------------------------------------------
+   Mobile
+--------------------------------------------- */
+@media (max-width:480px){
+  .hero{padding:64px 18px 56px;}
+  .section{padding:48px 0 8px;}
+  .skill-card{width:150px;}
+}
