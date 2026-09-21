@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play My Game</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Overlay */
+  .overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+  }
+  .overlay.active{
+    display:flex;
+  }
+  .popup{
+    background:#fff;
+    border-radius:12px;
+    max-width:520px;
+    width:90%;
+    padding:32px;
+    position:relative;
+  }
+  .popup h3{
+    margin-top:0;
+  }
+  .popup p{
+    line-height:1.6;
+  }
+  .popup .close{
+    position:absolute;
+    top:12px;
+    right:16px;
+    background:none;
+    border:none;
+    font-size:1.4rem;
+    cursor:pointer;
+  }
+  .popup .play-btn{
+    display:inline-block;
+    margin-top:16px;
+    padding:10px 24px;
+    background:#1c1b19;
+    color:#fff;
+    text-decoration:none;
+    border-radius:6px;
+  }
+  .popup .play-btn:hover{
+    background:#3d5a4c;
+  }
+  /* Thumbnail */
+  .pop-thumb{
+    cursor:pointer;
+    max-width:320px;
+    display:block;
+    margin:0 auto;
+    border-radius:8px;
+    transition:transform 0.15s ease;
+  }
+  .pop-thumb:hover{
+    transform:scale(1.02);
+  }  
+  .overlay{
+    display:flex;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.25s ease;
+  }
+  .overlay.active{
+    opacity:1;
+    pointer-events:all;
+  }
+  
+  .popup{
+    background:#fff;
+    border-radius:12px;
+    max-width:520px;
+    width:90%;
+    padding:32px;
+    position:relative;
+    transform:translateY(16px);
+    transition:transform 0.25s ease;
+  }
+  .overlay.active .popup{
+    transform:translateY(0);
+  }
+</style>
+</head>
+<body>
+
+  <header style="text-align:center; padding:40px 20px;">
+    <h1>Evan Coons Portfolio</h1>
+  </header>
+  <h2>Skills</h2>
+  <h3>Unity</h3>
+  
+  <img class="pop-thumb" src="images.png" alt="Pizza Wizard" onclick="document.getElementById('pizzaOverlay').classList.add('active')">
+  <div class="overlay" id="pizzaOverlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="popup">
+      <button class="close" onclick="document.getElementById('pizzaOverlay').classList.remove('active')">✕</button>
+      <h3>Unity</h3>
+      <p>I have worked in unity with C# for about 5 years now, and have experience with various aspects of unity development including scripting, animation transitions, and optimization.</p>
+    </div>
+  </div>
+
+  <h3>C#</h3>
+  <img class="pop-thumb" src="images (1).png" alt="Pizza Wizard" onclick="document.getElementById('pizzaOverlay').classList.add('active')">
+  <div class="overlay" id="csharpoverlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="popup">
+      <button class="close" onclick="document.getElementById('pizzaOverlay').classList.remove('active')">✕</button>
+      <h3>C#</h3>
+      <p>I have worked with C# for about 5 years now, and have experience with various aspects of C# development including game development, web development, and desktop applications.</p>
+    </div>
+  </div>
+  <h2>Games</h2>
+  <h3>Pizza Wizard</h3>
+
+  <img class="pop-thumb" src="REAL MENU.png" alt="Pizza Wizard" onclick="document.getElementById('pizzaOverlay').classList.add('active')">
+
+  <!-- Popup -->
+  <div class="overlay" id="pizzaOverlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="popup">
+      <button class="close" onclick="document.getElementById('pizzaOverlay').classList.remove('active')">✕</button>
+      <h3>Pizza Wizard</h3>
+      <p>Pizza Wizard is a 1–4 player puzzle platformer where it is your job to deliver pizza to an annoying customer who is trying to make your job harder by placing puzzles in your way.</p>
+      <p>The players act through a Magic Pizza Delivery Robot, which requires 1–4 pilot wizards to control it. 
+      These wizards will have to work together, using their different abilities to complete increasingly difficult puzzles and deliver the pizza to their customer, the Big Bad Wizard.</p>
+      <br><br>I served as team leader, and lead programmer and designer for the project.
+      <br>
+      <a class="play-btn" href="https://colorblindC0der.github.io/pizza" target="_blank" rel="noopener">Play now →</a>
+    </div>
+  </div>
+
+</body>
+</html>
