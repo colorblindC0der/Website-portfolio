@@ -92,7 +92,7 @@ a{color:inherit;}
    Sections
 --------------------------------------------- */
 main{
-  max-width:760px;
+  max-width:1100px;
   margin:0 auto;
   padding:0 20px;
 }
@@ -156,7 +156,7 @@ main{
   width:96px;
   height:96px;
   border-radius:50%;
-  background:var(--cream);
+  background: white;
 }
 
 .skill-thumb{
@@ -175,15 +175,17 @@ main{
 --------------------------------------------- */
 .games-row{
   display:flex;
-  flex-wrap:wrap;
+  flex-wrap:nowrap;
   gap:24px;
   margin-bottom:8px;
+  overflow-x:auto;
 }
 
 .game-card{
   display:flex;
   flex-direction:column;
-  flex:1 1 300px;
+  flex:1 1 0;
+  min-width:220px;
   text-align:left;
   background:var(--cocoa-800);
   border:1px solid rgba(230,169,79,0.18);
@@ -375,4 +377,5 @@ main{
   .hero{padding:64px 18px 56px;}
   .section{padding:48px 0 8px;}
   .skill-card{width:150px;}
+  .game-card{min-width:260px;}
 }
