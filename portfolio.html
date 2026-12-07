@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evan Coons — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-kicker">Games &amp; interactive tools</p>
+      <h1>Evan Coons</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>Skills</h2>
+      <div class="skills-row">
+        <button type="button" class="skill-card" onclick="document.getElementById('unityOverlay').classList.add('active')">
+          <span class="skill-thumb-frame">
+            <img class="skill-thumb" src="images.png" alt="Unity logo">
+          </span>
+          <span class="skill-name">Unity</span>
+        </button>
+        <button type="button" class="skill-card" onclick="document.getElementById('csharpoverlay').classList.add('active')">
+          <span class="skill-thumb-frame">
+            <img class="skill-thumb" src="images (1).png" alt="C# logo">
+          </span>
+          <span class="skill-name">C#</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="overlay" id="unityOverlay" onclick="if(event.target===this)this.classList.remove('active')">
+      <div class="popup">
+        <button class="close" onclick="document.getElementById('unityOverlay').classList.remove('active')" aria-label="Close">✕</button>
+        <h3>Unity</h3>
+        <p>I have worked in Unity with C# for 5 years now, and have experience with various aspects of Unity development including scripting, animation transitions, and optimization.</p>
+      </div>
+    </div>
+
+    <div class="overlay" id="csharpoverlay" onclick="if(event.target===this)this.classList.remove('active')">
+      <div class="popup">
+        <button class="close" onclick="document.getElementById('csharpoverlay').classList.remove('active')" aria-label="Close">✕</button>
+        <h3>C#</h3>
+        <p>I have worked with C# for 5 years now, and have experience with various aspects of C# development including game development, web development, and desktop applications.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>Games</h2>
+
+      <div class="games-row">
+        <article class="game-card">
+          <button type="button" class="game-thumb-btn" onclick="document.getElementById('wizardOverlay').classList.add('active')">
+            <img class="game-thumb" src="image.png" alt="Wizards trial menu screen">
+            <span class="game-thumb-tag">Click to view</span>
+          </button>
+          <div class="game-card-body">
+            <h3>Wizards trial</h3>
+            <p>Wizards trial is a single player platformer where you choose between 2 different movement abilities, then navigate through challenging levels to receive full wizard status from the king atop the tower.</p>
+            <a class="play-btn" href="https://play.unity.com/en/games/c7b1d721-0231-4b7c-b7e5-df0525e341f1/wizards-trial" target="_blank" rel="noopener">Play now →</a>
+          </div>
+        </article>
+        <article class="game-card">
+          <button type="button" class="game-thumb-btn" onclick="document.getElementById('dodgeOverlay').classList.add('active')">
+            <img class="game-thumb" src="image copy.png" alt="Dodge menu screen">
+            <span class="game-thumb-tag">Click to view</span>
+          </button>
+          <div class="game-card-body">
+            <h3>Dodge</h3>
+            <p>Dodge is a fast-paced dodge game where you can not stop moving and must avoid incoming projectiles.</p>
+            <a class="play-btn" href="https://colorblindcoder.itch.io/dodge-game" target="_blank" rel="noopener">Play now →</a>
+          </div>
+        </article>
+        <article class="game-card">
+          <button type="button" class="game-thumb-btn" onclick="document.getElementById('pizzaOverlay').classList.add('active')">
+            <img class="game-thumb" src="REAL MENU.png" alt="Pizza Wizard menu screen">
+            <span class="game-thumb-tag">Click to view</span>
+          </button>
+          <div class="game-card-body">
+            <h3>Pizza Wizard</h3>
+            <p>A 1–4 player puzzle platformer about delivering pizza to a customer who keeps putting puzzles in your way.</p>
+            <a class="play-btn" href="https://colorblindC0der.github.io/pizza" target="_blank" rel="noopener">Play now →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Web apps</h2>
+
+      <div class="games-row">
+        <article class="game-card" style="max-width: 360px;">
+          <div class="game-thumb-btn">
+            <img class="game-thumb" src="sprintline.gif" alt="Sprintline scrum board in action">
+          </div>
+          <div class="game-card-body">
+            <h3>Sprintline</h3>
+            <p>A Scrum board web app for running agile sessions. Create and move tickets across custom columns, assign work, set story points and priorities, color-code and filter tickets, and view a leaderboard. Scrum Masters can lock actions like ticket creation and moving so only they can make those changes.</p>
+            <a class="play-btn" href="https://scrum-board-website.vercel.app/board.html?session=SCRUMBOA" target="_blank" rel="noopener">Open app →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div class="overlay" id="wizardOverlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="popup">
+      <button class="close" onclick="document.getElementById('wizardOverlay').classList.remove('active')" aria-label="Close">✕</button>
+      <h3>Wizards trial</h3>
+      <p>Wizards trial is a single player platformer where you choose between 2 different movement abilities, then navigate through challenging levels to receive full wizard status from the king atop the tower.</p>
+      <p>I served as lead programmer and designer for the project, as well as team lead. We submitted the game to the TSA (technology student association) video game design competition and took 2nd place in the state of Utah.</p>
+      <a class="play-btn" href="https://play.unity.com/en/games/c7b1d721-0231-4b7c-b7e5-df0525e341f1/wizards-trial" target="_blank" rel="noopener">Play now →</a>
+    </div>
+  </div>
+  <div class="overlay" id="dodgeOverlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="popup">
+      <button class="close" onclick="document.getElementById('dodgeOverlay').classList.remove('active')" aria-label="Close">✕</button>
+      <h3>Dodge</h3>
+      <p>Dodge is a fast-paced action game where you control a character that must avoid incoming obstacles while continuously moving.</p>
+      <p>I programmed the game mechanics and designed all of the patterns, and sourced the audio and sprites from previous projects.</p>
+      <a class="play-btn" href="https://colorblindcoder.itch.io/dodge-game" target="_blank" rel="noopener">Play now →</a>
+    </div>
+  </div>
+  <div class="overlay" id="pizzaOverlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="popup">
+      <button class="close" onclick="document.getElementById('pizzaOverlay').classList.remove('active')" aria-label="Close">✕</button>
+      <h3>Pizza Wizard</h3>
+      <p>Pizza Wizard is a 1–4 player puzzle platformer where it is your job to deliver pizza to an annoying customer who is trying to make your job harder by placing puzzles in your way.</p>
+      <p>The players act through a Magic Pizza Delivery Robot, which requires 1–4 pilot wizards to control it. These wizards will have to work together, using their different abilities to complete increasingly difficult puzzles and deliver the pizza to their customer, the Big Bad Wizard.</p>
+      <p>I served as team leader, and lead programmer and designer for the project. We submitted the game to the TSA (technology student association) video game design competition and took 1st place in the state of Utah, then proceeded to win 4th place at the national competition.</p>
+      <a class="play-btn" href="https://colorblindC0der.github.io/pizza" target="_blank" rel="noopener">Play now →</a>
+    </div>
+  </div>
+</body>
+</html>
