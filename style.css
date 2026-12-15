@@ -67,6 +67,37 @@ a{color:inherit;}
   margin:0 auto;
 }
 
+.back-btn{
+  position:absolute;
+  top:24px;
+  left:24px;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  padding:8px 16px;
+  border:1px solid rgba(230,169,79,0.35);
+  border-radius:999px;
+  background:rgba(26,18,10,0.72);
+  color:var(--cream);
+  text-decoration:none;
+  font-size:0.95rem;
+  font-weight:500;
+  transition:background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.back-btn:hover,
+.back-btn:focus-visible{
+  border-color:var(--amber-bright);
+  background:var(--cocoa-800);
+  transform:translateY(-2px);
+}
+
+.back-btn:focus-visible{
+  outline:2px solid var(--amber-bright);
+  outline-offset:3px;
+}
+
 .hero-kicker{
   font-family:var(--font-body);
   font-size:0.95rem;
@@ -113,64 +144,6 @@ main{
 }
 
 /* ---------------------------------------------
-   Skills
---------------------------------------------- */
-.skills-row{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:20px;
-}
-
-.skill-card{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:14px;
-  width:180px;
-  padding:24px 16px;
-  background:var(--cocoa-800);
-  border:1px solid rgba(230,169,79,0.22);
-  border-radius:14px;
-  cursor:pointer;
-  font-family:var(--font-body);
-  color:var(--cream);
-  transition:border-color 0.18s ease, transform 0.18s ease;
-}
-
-.skill-card:hover,
-.skill-card:focus-visible{
-  border-color:var(--amber-bright);
-  transform:translateY(-3px);
-}
-
-.skill-card:focus-visible{
-  outline:2px solid var(--amber-bright);
-  outline-offset:3px;
-}
-
-.skill-thumb-frame{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:96px;
-  height:96px;
-  border-radius:50%;
-  background: white;
-}
-
-.skill-thumb{
-  width:60px;
-  height:60px;
-  object-fit:contain;
-}
-
-.skill-name{
-  font-size:1.05rem;
-  font-weight:500;
-}
-
-/* ---------------------------------------------
    Games
 --------------------------------------------- */
 .games-row{
@@ -193,6 +166,12 @@ main{
   overflow:hidden;
 }
 
+.web-app-card{
+  flex:1 1 420px;
+  max-width:none;
+  min-width:420px;
+}
+
 .game-thumb-btn{
   position:relative;
   display:block;
@@ -201,6 +180,11 @@ main{
   border:none;
   background:none;
   cursor:pointer;
+}
+
+.game-thumb-btn:focus-visible{
+  outline:2px solid var(--amber-bright);
+  outline-offset:-2px;
 }
 
 .game-thumb{
@@ -222,6 +206,9 @@ main{
 }
 
 .game-card-body{
+  display:flex;
+  flex:1;
+  flex-direction:column;
   padding:28px 28px 32px;
 }
 
@@ -256,6 +243,39 @@ main{
 .overlay.active{
   opacity:1;
   pointer-events:all;
+}
+
+.image-overlay{
+  padding:48px 24px;
+}
+
+.image-overlay-close{
+  position:absolute;
+  top:18px;
+  right:20px;
+  width:40px;
+  height:40px;
+  border:1px solid rgba(243,233,216,0.55);
+  border-radius:50%;
+  background:var(--cocoa-950);
+  color:var(--cream);
+  font-size:1.2rem;
+  cursor:pointer;
+}
+
+.image-overlay-close:focus-visible{
+  outline:2px solid var(--amber-bright);
+  outline-offset:3px;
+}
+
+.image-preview{
+  display:block;
+  width:auto;
+  max-width:94vw;
+  max-height:88vh;
+  object-fit:contain;
+  border-radius:8px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.5);
 }
 
 .popup{
@@ -332,6 +352,8 @@ main{
 --------------------------------------------- */
 .game-card-body .play-btn{
   display:inline-block;
+  align-self:flex-start;
+  margin-top:auto;
   padding:11px 24px;
   background:var(--tomato);
   color:var(--cream);
@@ -360,7 +382,6 @@ main{
    Reduced motion
 --------------------------------------------- */
 @media (prefers-reduced-motion: reduce){
-  .skill-card,
   .overlay,
   .popup,
   .popup .close,
@@ -375,7 +396,11 @@ main{
 --------------------------------------------- */
 @media (max-width:480px){
   .hero{padding:64px 18px 56px;}
+  .back-btn{top:14px;left:14px;}
   .section{padding:48px 0 8px;}
-  .skill-card{width:150px;}
   .game-card{min-width:260px;}
+  .web-app-card{
+    flex-basis:calc(100vw - 40px);
+    min-width:calc(100vw - 40px);
+  }
 }

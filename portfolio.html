@@ -13,6 +13,7 @@
 
   <header class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
+    <a class="back-btn" href="index.html" aria-label="Back to homepage">← Back to homepage</a>
     <div class="hero-inner">
       <p class="hero-kicker">Games &amp; interactive tools</p>
       <h1>Evan Coons</h1>
@@ -20,40 +21,6 @@
   </header>
 
   <main>
-    <section class="section">
-      <h2>Skills</h2>
-      <div class="skills-row">
-        <button type="button" class="skill-card" onclick="document.getElementById('unityOverlay').classList.add('active')">
-          <span class="skill-thumb-frame">
-            <img class="skill-thumb" src="images.png" alt="Unity logo">
-          </span>
-          <span class="skill-name">Unity</span>
-        </button>
-        <button type="button" class="skill-card" onclick="document.getElementById('csharpoverlay').classList.add('active')">
-          <span class="skill-thumb-frame">
-            <img class="skill-thumb" src="images (1).png" alt="C# logo">
-          </span>
-          <span class="skill-name">C#</span>
-        </button>
-      </div>
-    </section>
-
-    <div class="overlay" id="unityOverlay" onclick="if(event.target===this)this.classList.remove('active')">
-      <div class="popup">
-        <button class="close" onclick="document.getElementById('unityOverlay').classList.remove('active')" aria-label="Close">✕</button>
-        <h3>Unity</h3>
-        <p>I have worked in Unity with C# for 5 years now, and have experience with various aspects of Unity development including scripting, animation transitions, and optimization.</p>
-      </div>
-    </div>
-
-    <div class="overlay" id="csharpoverlay" onclick="if(event.target===this)this.classList.remove('active')">
-      <div class="popup">
-        <button class="close" onclick="document.getElementById('csharpoverlay').classList.remove('active')" aria-label="Close">✕</button>
-        <h3>C#</h3>
-        <p>I have worked with C# for 5 years now, and have experience with various aspects of C# development including game development, web development, and desktop applications.</p>
-      </div>
-    </div>
-
     <section class="section">
       <h2>Games</h2>
 
@@ -98,19 +65,39 @@
       <h2>Web apps</h2>
 
       <div class="games-row">
-        <article class="game-card" style="max-width: 360px;">
-          <div class="game-thumb-btn">
+        <article class="game-card web-app-card">
+          <button type="button" class="game-thumb-btn" onclick="document.getElementById('sprintlineImageOverlay').classList.add('active')" aria-label="View larger Sprintline preview">
             <img class="game-thumb" src="sprintline.gif" alt="Sprintline scrum board in action">
-          </div>
+            <span class="game-thumb-tag">Click to view</span>
+          </button>
           <div class="game-card-body">
             <h3>Sprintline</h3>
-            <p>A Scrum board web app for running agile sessions. Create and move tickets across custom columns, assign work, set story points and priorities, color-code and filter tickets, and view a leaderboard. Scrum Masters can lock actions like ticket creation and moving so only they can make those changes.</p>
-            <a class="play-btn" href="https://scrum-board-website.vercel.app/board.html?session=SCRUMBOA" target="_blank" rel="noopener">Open app →</a>
+            <p>A Scrum board web app for running scrum sessions. Create and move tickets across custom columns, assign work, set points and priorities, color-code and filter tickets, and view a leaderboard. Scrum Masters can lock actions like ticket creation and moving so only they can make those changes.</p>
+            <a class="play-btn" href="https://scrum-board-website.vercel.app/" target="_blank" rel="noopener">Open app →</a>
+          </div>
+        </article>
+        <article class="game-card web-app-card">
+          <button type="button" class="game-thumb-btn" onclick="document.getElementById('questImageOverlay').classList.add('active')" aria-label="View larger Quest Flowchart Editor preview">
+            <img class="game-thumb" src="quest.png" alt="Quest Flowchart Editor">
+            <span class="game-thumb-tag">Click to view</span>
+          </button>
+          <div class="game-card-body">
+            <h3>Quest Flowchart Editor</h3>
+            <p>A visual editor for building and organizing quest flowcharts for a project currently in progress.</p>
+            <a class="play-btn" href="https://colorblindC0der.github.io/quest-sys" target="_blank" rel="noopener">Open app →</a>
           </div>
         </article>
       </div>
     </section>
   </main>
+  <div class="overlay image-overlay" id="sprintlineImageOverlay" onclick="if(event.target===this)this.classList.remove('active')" role="dialog" aria-modal="true" aria-label="Enlarged Sprintline preview">
+    <button type="button" class="image-overlay-close" onclick="document.getElementById('sprintlineImageOverlay').classList.remove('active')" aria-label="Close image">✕</button>
+    <img class="image-preview" src="sprintline.gif" alt="Sprintline scrum board in action">
+  </div>
+  <div class="overlay image-overlay" id="questImageOverlay" onclick="if(event.target===this)this.classList.remove('active')" role="dialog" aria-modal="true" aria-label="Enlarged Quest Flowchart Editor preview">
+    <button type="button" class="image-overlay-close" onclick="document.getElementById('questImageOverlay').classList.remove('active')" aria-label="Close image">✕</button>
+    <img class="image-preview" src="quest.png" alt="Quest Flowchart Editor">
+  </div>
   <div class="overlay" id="wizardOverlay" onclick="if(event.target===this)this.classList.remove('active')">
     <div class="popup">
       <button class="close" onclick="document.getElementById('wizardOverlay').classList.remove('active')" aria-label="Close">✕</button>
